@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مامان، ببخش</title>
+<meta name="theme-color" content="#0b1020">
+<link rel="preload" href="fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sky sky-night"></div>
+<div class="sky sky-day"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+
+<button id="mute" class="mute" type="button" aria-label="قطع و وصل صدا" hidden>🔊</button>
+
+<!-- صفحه‌ی ورود: آرام آرام باز می‌شود -->
+<div id="gate">
+  <p>مامان جان…<br>یه چیزی برات ساختم</p>
+  <button id="start" class="btn" type="button">باز کن</button>
+  <small>برای تجربه‌ی بهتر، صدا رو روشن کن</small>
+</div>
+
+<!-- بخش غمگین -->
+<main id="sad" class="stage">
+  <header class="hero">
+    <h1>مامان، ببخش</h1>
+    <p>یه چیزی هست که باید بهت بگم</p>
+    <span class="hint">آروم بیا پایین</span>
+  </header>
+
+  <article class="note">
+    <p class="l1">مامان جان، من ازت عذر می‌خوام.</p>
+    <p class="l2">ماشینت رو زدم و بیشتر از خراش، دلت رو ناراحت کردم.</p>
+  </article>
+
+  <article class="note">
+    <p class="l1">می‌دونم باید بهت اطلاع میدادم.</p>
+    <p class="l2">ولی می خواستم بهت نشون بدم که رانندگی بلدم.</p>
+  </article>
+
+  <article class="note">
+    <p class="l1">هر چقدر هم بزرگ بشم، هنوز بهت احتیاج دارم.</p>
+    <p class="l2">ببخش که امروز ناراحتت کردم و نگران شدی.</p>
+  </article>
+
+  <article class="note">
+    <p class="l1">لبخند تو از هر ماشینی باارزش‌تره.</p>
+    <p class="l2">هر جوری بخوای جبران می‌کنم، فقط قهر نباش.</p>
+  </article>
+
+  <article class="note">
+    <p class="l1">دوستت دارم مامان.</p>
+    <p class="l2">و واقعاً متأسفم.</p>
+  </article>
+
+  <section class="ask">
+    <p>اگه منو بخشیدی و دیگه از دستم ناراحت نیستی، بزن روی این دکمه</p>
+    <button id="forgive" class="btn btn-glow" type="button">بخشیدمت 💛</button>
+  </section>
+</main>
+
+<!-- بخش شاد -->
+<section id="happy" hidden>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="rays" stroke="#ffb703" stroke-width="8" stroke-linecap="round">
+      <line x1="100" y1="12" x2="100" y2="32"/><line x1="144" y1="24" x2="134" y2="41"/>
+      <line x1="176" y1="56" x2="159" y2="66"/><line x1="188" y1="100" x2="168" y2="100"/>
+      <line x1="176" y1="144" x2="159" y2="134"/><line x1="144" y1="176" x2="134" y2="159"/>
+      <line x1="100" y1="188" x2="100" y2="168"/><line x1="56" y1="176" x2="66" y2="159"/>
+      <line x1="24" y1="144" x2="41" y2="134"/><line x1="12" y1="100" x2="32" y2="100"/>
+      <line x1="24" y1="56" x2="41" y2="66"/><line x1="56" y1="24" x2="66" y2="41"/>
+    </g>
+    <circle cx="100" cy="100" r="52" fill="#ffd23f"/>
+    <circle cx="82" cy="94" r="5" fill="#7a4a00"/><circle cx="118" cy="94" r="5" fill="#7a4a00"/>
+    <path d="M80 112 Q100 134 120 112" fill="none" stroke="#7a4a00" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="72" cy="112" r="7" fill="#ff9aa2" opacity=".6"/><circle cx="128" cy="112" r="7" fill="#ff9aa2" opacity=".6"/>
+  </svg>
+
+  <svg class="rainbow" viewBox="0 0 400 215" aria-hidden="true">
+    <g fill="none" stroke-width="10" stroke-linecap="round" pathLength="1">
+      <path pathLength="1" stroke="#ff4d4d" d="M20 210 A180 180 0 0 1 380 210"/>
+      <path pathLength="1" stroke="#ff9f40" d="M30 210 A170 170 0 0 1 370 210"/>
+      <path pathLength="1" stroke="#ffd93d" d="M40 210 A160 160 0 0 1 360 210"/>
+      <path pathLength="1" stroke="#6fd36f" d="M50 210 A150 150 0 0 1 350 210"/>
+      <path pathLength="1" stroke="#4dc3ff" d="M60 210 A140 140 0 0 1 340 210"/>
+      <path pathLength="1" stroke="#5b6cff" d="M70 210 A130 130 0 0 1 330 210"/>
+      <path pathLength="1" stroke="#a56bff" d="M80 210 A120 120 0 0 1 320 210"/>
+    </g>
+  </svg>
+
+  <div class="content">
+    <h2>ممنونم که بخشیدی، مامان</h2>
+    <p id="line" class="line" aria-live="polite"></p>
+
+    <div class="reel" aria-label="عکس‌های ما دوتا">
+      <div id="track" class="track"></div>
+    </div>
+
+    <button id="hearts" class="btn btn-sun" type="button">برای مامان قلب بفرست 💗</button>
+    <p class="sign">با عشق، پسرت مازیار</p>
+    <button id="replay" class="ghost" type="button">دوباره از اول</button>
+  </div>
+
+  <div class="meadow" aria-hidden="true">
+    <div class="grass"></div>
+    <div class="animals">
+      <span>🐰</span><span>🦊</span><span class="tall">🦒</span><span>🐼</span><span>🐘</span>
+      <span>🦁</span><span>🦓</span><span>🐨</span><span>🐧</span><span>🐻</span>
+    </div>
+    <span class="fly f1">🦋</span><span class="fly f2">🦋</span><span class="fly f3">🐦</span>
+  </div>
+</section>
+
+<script src="js/audio.js"></script>
+<script src="js/rain.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

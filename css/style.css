@@ -1,0 +1,177 @@
+@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --night-1:#0b1020; --night-2:#1b2a4d; --rain:#a9c1f0; --lamp:#ffd89a; --ink:#eaf0ff;
+  --sky-1:#7cc8ff; --sky-2:#fff1c2; --sun:#ffc43a; --rose:#ff6f8e; --grass:#78cf74; --day-ink:#3b2a4f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--night-1);
+  min-height:100vh;min-height:100svh;line-height:1.95;overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+
+/* آسمان‌ها */
+.sky{position:fixed;inset:0;z-index:-3;transition:opacity 4s ease}
+.sky-night{background:radial-gradient(120% 80% at 80% 0%,var(--night-2),var(--night-1) 70%)}
+.sky-day{background:linear-gradient(180deg,var(--sky-1),var(--sky-2) 85%);opacity:0}
+body.day .sky-day{opacity:1}
+body.day .sky-night{opacity:0}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;transition:opacity 3s}
+body.day #rain{opacity:0}
+.moon{
+  position:fixed;top:5vh;left:8vw;width:clamp(3rem,9vw,5rem);aspect-ratio:1;border-radius:50%;z-index:-1;
+  background:#fff6dc;box-shadow:0 0 40px 12px rgba(255,236,170,.25),inset -10px -6px 0 rgba(200,190,160,.35);
+  opacity:.8;transition:opacity 2s;
+}
+body.day .moon{opacity:0}
+
+/* دکمه‌ها */
+.btn{
+  padding:.85rem 2rem;border-radius:999px;font-weight:600;font-size:1.1rem;
+  background:rgba(255,216,154,.14);border:1.5px solid var(--lamp);color:var(--lamp);
+  transition:background .3s,transform .2s;
+}
+.btn:hover{background:rgba(255,216,154,.28)}
+.btn:active{transform:scale(.97)}
+.btn-glow{font-size:1.3rem;padding:1rem 2.4rem;animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 28px 6px rgba(255,216,154,.45)}}
+.btn-sun{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 6px 18px rgba(255,111,142,.4)}
+.btn-sun:hover{background:#ff5a7e}
+.ghost{background:none;color:var(--day-ink);opacity:.6;text-decoration:underline;padding:.5rem;font-size:.95rem}
+.mute{
+  position:fixed;top:max(.8rem,env(safe-area-inset-top));right:.8rem;z-index:40;
+  width:2.8rem;height:2.8rem;border-radius:50%;font-size:1.2rem;background:rgba(255,255,255,.14);
+  backdrop-filter:blur(6px);
+}
+
+/* صفحه‌ی ورود */
+#gate{
+  position:fixed;inset:0;z-index:50;background:#05070f;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.6rem;text-align:center;padding:2rem;
+  transition:opacity 3.5s ease,visibility 0s 3.5s;
+}
+#gate.open{opacity:0;visibility:hidden;pointer-events:none}
+#gate p{font-size:clamp(1.3rem,5vw,2rem);opacity:0;animation:fadein 4s 1s forwards}
+#gate .btn{opacity:0;animation:fadein 3s 3.5s forwards}
+#gate small{opacity:0;animation:fadein 3s 4.5s forwards;color:#8a97b8}
+@keyframes fadein{to{opacity:1}}
+
+/* بخش غمگین */
+.stage{
+  max-width:34rem;margin:0 auto;padding:0 1.4rem 20vh;
+  display:flex;flex-direction:column;gap:20vh;transition:opacity 1.6s ease;
+}
+.stage.leaving{opacity:0}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.6rem}
+.hero h1{font-size:clamp(2.6rem,11vw,4.2rem);font-weight:800;color:var(--lamp);opacity:0;transition:opacity 4s ease 1s}
+.hero p{font-size:1.2rem;opacity:0;transition:opacity 4s ease 3s}
+.hint{margin-top:3rem;font-size:.95rem;color:#8a97b8;opacity:0;transition:opacity 3s ease 6s}
+.stage.in .hero h1,.stage.in .hero p{opacity:1}
+.stage.in .hint{opacity:1;animation:bob 3s ease-in-out 9s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+.note{
+  padding:1.5rem 1.6rem;border-radius:1.3rem 1.3rem 1.3rem .3rem;
+  background:rgba(255,255,255,.06);border:1px solid rgba(169,193,240,.2);
+  backdrop-filter:blur(6px);opacity:0;transition:opacity 2.4s ease;
+}
+.note.show{opacity:1}
+.note .l1{font-size:1.3rem;font-weight:600;color:var(--lamp)}
+.note .l2{margin-top:.3rem;opacity:.92}
+.ask{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.6rem;opacity:0;transition:opacity 2.4s ease}
+.ask.show{opacity:1}
+.ask p{font-size:1.2rem}
+
+/* بخش شاد */
+#happy{position:relative;min-height:100vh;color:var(--day-ink);text-align:center;opacity:0;transition:opacity 2.5s ease;overflow-x:hidden}
+#happy.in{opacity:1}
+.content{position:relative;z-index:3;max-width:60rem;margin:0 auto;padding:min(44vw,17rem) 1rem 13rem;display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.content h2{font-size:clamp(1.8rem,7vw,3rem);font-weight:800;color:#5a2a6e}
+.line{min-height:3.8rem;max-width:30rem;font-size:1.15rem;transition:opacity 1s ease}
+.line.out{opacity:0}
+
+.sun{position:absolute;top:1rem;left:1rem;width:clamp(5.5rem,22vw,10rem);z-index:2}
+.sun .rays{transform-origin:100px 100px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rainbow{position:absolute;top:1rem;left:50%;transform:translateX(-50%);width:min(92vw,38rem);z-index:1}
+.rainbow path{stroke-dasharray:1;stroke-dashoffset:1}
+#happy.in .rainbow path{animation:draw 3s ease-out forwards}
+#happy.in .rainbow path:nth-child(2){animation-delay:.2s}
+#happy.in .rainbow path:nth-child(3){animation-delay:.4s}
+#happy.in .rainbow path:nth-child(4){animation-delay:.6s}
+#happy.in .rainbow path:nth-child(5){animation-delay:.8s}
+#happy.in .rainbow path:nth-child(6){animation-delay:1s}
+#happy.in .rainbow path:nth-child(7){animation-delay:1.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.cloud{position:absolute;z-index:1;background:#fff;border-radius:3rem;width:7rem;height:2.2rem;opacity:.9;animation:drift 60s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:3.2rem;height:3.2rem;top:-1.5rem;left:1rem}
+.cloud::after{width:2.4rem;height:2.4rem;top:-1rem;left:3.6rem}
+.c1{top:9rem;left:-10rem}
+.c2{top:15rem;left:-10rem;transform:scale(.7);animation-duration:90s;animation-delay:-30s}
+@keyframes drift{to{translate:calc(100vw + 20rem) 0}}
+
+/* قاب عکس‌ها */
+.reel{
+  width:100%;overflow:hidden;direction:ltr;padding:1.6rem 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.track{display:flex;width:max-content;animation:pass 80s linear infinite}
+.reel:hover .track,.reel:active .track{animation-play-state:paused}
+@keyframes pass{to{transform:translateX(-50%)}}
+.pol{
+  flex:none;width:clamp(10.5rem,62vw,16rem);margin-right:1.4rem;padding:.6rem .6rem .4rem;
+  background:#fffdf8;border-radius:.4rem;box-shadow:0 8px 20px rgba(60,30,80,.25);rotate:-2deg;
+}
+.pol:nth-child(even){rotate:2deg;margin-top:.8rem}
+.pol img,.pol .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.2rem;background:#f1e8d8}
+.pol .ph{display:grid;place-content:center;text-align:center;color:#9a8a6a;font-size:.9rem;padding:1rem;direction:rtl}
+.pol figcaption{direction:rtl;font-size:.95rem;line-height:1.6;padding:.6rem .3rem .4rem;min-height:3.2rem;color:var(--day-ink)}
+.sign{font-size:1.25rem;font-weight:600;color:#5a2a6e}
+
+/* چمنزار و حیوانات */
+.meadow{position:fixed;left:0;right:0;bottom:0;height:9.5rem;z-index:4;pointer-events:none}
+.grass{
+  position:absolute;inset:auto 0 0 0;height:4.2rem;
+  background:radial-gradient(120% 100% at 50% 100%,#5fbf5b 55%,transparent 56%),linear-gradient(#6fcf6a,#4aa84a);
+  border-radius:50% 50% 0 0/100% 100% 0 0;
+}
+.animals{position:absolute;inset:auto 0 .6rem 0;display:flex;align-items:flex-end;justify-content:space-around;padding:0 .5rem}
+.animals span{font-size:clamp(2.2rem,8.5vw,4rem);line-height:1;display:inline-block;animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.animals .tall{font-size:clamp(3.4rem,13vw,6.4rem)}
+.animals span:nth-child(2n){animation-delay:-.7s}
+.animals span:nth-child(3n){animation-delay:-1.4s}
+.animals span:nth-child(5n){animation-delay:-2s}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}82%{transform:translateY(-.6rem) rotate(-4deg)}92%{transform:translateY(0) rotate(3deg)}}
+.fly{position:absolute;font-size:1.6rem;bottom:6rem;animation:fly 18s linear infinite}
+.f2{bottom:8rem;animation-duration:24s;animation-delay:-9s}
+.f3{bottom:11rem;animation-duration:30s;animation-delay:-14s}
+@keyframes fly{0%{left:-3rem;translate:0 0}25%{translate:0 -1.5rem}50%{translate:0 .5rem}75%{translate:0 -1.8rem}100%{left:105%;translate:0 0}}
+
+.heart{position:fixed;z-index:60;pointer-events:none;font-size:1.7rem;animation:rise 2.6s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx,0),-40vh) scale(1.4)}}
+
+/* گوشی‌های کوچک */
+@media (max-width:560px){
+  .animals span:nth-child(n+7){display:none}
+  .sun{left:.4rem}
+  .content{gap:1.3rem}
+}
+@media (min-width:900px){
+  .stage{max-width:38rem}
+}
+
+/* کاهش حرکت */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .track{animation:none!important}
+  .reel{overflow-x:auto}
+  .rainbow path{stroke-dashoffset:0}
+}
